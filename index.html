@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Troll Platformer</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <div id="app">
+    <div id="hud"
+      style="position: absolute; top: 10px; left: 10px; color: white; font-family: monospace; font-size: 20px; pointer-events: none;">
+      Level: <span id="levelDisplay">1</span> | Deaths: <span id="deathDisplay">0</span>
+    </div>
+    <div id="messageOverlay"
+      style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); color: white; display: flex; justify-content: center; align-items: center; flex-direction: column; font-family: monospace;">
+      <h1 id="messageTitle">Level Completed!</h1>
+      <p id="messageSubtitle">Next level starting...</p>
+    </div>
+    <canvas id="gameCanvas"></canvas>
+  </div>
+  <script type="module" src="/src/main.js?v=6"></script>
+</body>
+
+</html>
