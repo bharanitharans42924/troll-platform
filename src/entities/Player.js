@@ -19,22 +19,58 @@ export class Player {
     }
 
     update(dt) {
+        // Level Mechanics Modifiers
+        const level = this.game.levelManager.currentLevel;
+        let leftKey = 'ArrowLeft';
+        let rightKey = 'ArrowRight';
+        let speedMult = 1;
+        let gravityMult = 1;
+
+        if (level === 11) { // Control Freak
+            leftKey = 'ArrowRight';
+            rightKey = 'ArrowLeft';
+        }
+        if (level === 12) { // Heavy Boots
+            gravityMult = 2; // Double gravity
+        }
+        if (level === 13) { // The Wind
+            this.vx -= 1000 * dt; // Constant push Left
+        }
+        if (level === 14) { // Superspeed
+            speedMult = 2;
+        }
+
         // Input
-        if (this.game.input.isDown('ArrowLeft') || this.game.input.isDown('KeyA')) {
-            this.vx = -this.speed;
-        } else if (this.game.input.isDown('ArrowRight') || this.game.input.isDown('KeyD')) {
-            this.vx = this.speed;
+        // Note: KeyA/KeyD are strictly hardware keys, so we map the "Intent" (Left/Right)
+        // If level 11, Intent Left means pressing Right Arrow.
+
+        // Actually, easiest way is to swap what we check for.
+
+        let moveLeft = this.game.input.isDown('ArrowLeft') || this.game.input.isDown('KeyA');
+        let moveRight = this.game.input.isDown('ArrowRight') || this.game.input.isDown('KeyD');
+
+        if (level === 11) {
+            const temp = moveLeft;
+            moveLeft = moveRight;
+            moveRight = temp;
+        }
+
+        if (moveLeft) {
+            this.vx = -this.speed * speedMult;
+        } else if (moveRight) {
+            this.vx = this.speed * speedMult;
         } else {
             this.vx *= this.friction;
         }
 
         if ((this.game.input.isDown('ArrowUp') || this.game.input.isDown('Space')) && this.grounded) {
             this.vy = this.jumpForce;
+            if (level === 12) this.vy = this.jumpForce * 0.7; // Harder to jump in heavy gravity
             this.grounded = false;
         }
 
         // Gravity
-        this.vy += this.gravity * dt;
+        this.vy += (this.gravity * gravityMult) * dt;
 
         // Apply Velocity
         this.x += this.vx * dt;

@@ -18,6 +18,12 @@ body {
 canvas {
   background-color: #000;
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  /* Responsive sizing */
+  width: 100%;
+  height: auto;
+  max-width: 800px;
+  /* Don't get larger than native res */
+  aspect-ratio: 4/3;
 }
 
 /* Mobile Controls */
