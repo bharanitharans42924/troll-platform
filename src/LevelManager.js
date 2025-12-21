@@ -41,13 +41,13 @@ export class LevelManager {
         this.game.input.keys = {}; // Reset input on level load to prevent sticky keys
 
         if (levelIndex === 1) this.loadLevel1();
-        else if (levelIndex === 2) this.loadLevel4();
-        else if (levelIndex === 3) this.loadLevel8();
-        else if (levelIndex === 4) this.loadLevel7();
-        else if (levelIndex === 5) this.loadLevel2();
-        else if (levelIndex === 6) this.loadLevel5();
-        else if (levelIndex === 7) this.loadLevel3();
-        else if (levelIndex === 8) this.loadLevel6();
+        else if (levelIndex === 2) this.loadLevel2();
+        else if (levelIndex === 3) this.loadLevel3();
+        else if (levelIndex === 4) this.loadLevel4();
+        else if (levelIndex === 5) this.loadLevel5();
+        else if (levelIndex === 6) this.loadLevel6();
+        else if (levelIndex === 7) this.loadLevel7();
+        else if (levelIndex === 8) this.loadLevel8();
         else if (levelIndex === 9) this.loadLevel9();
         else if (levelIndex === 10) this.loadLevel10();
         else if (levelIndex === 11) this.loadLevel11();
